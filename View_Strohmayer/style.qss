@@ -1,20 +1,20 @@
 /* ============================================================
    STYLE DER LAGERVERWALTUNG
    Wird beim Start von ui.py geladen. Hier stehen Farben, Schriften
-   und Abstände. Nach einer Änderung: speichern und neu starten.
-
+   und Abstaende. Nach einer Aenderung: speichern und neu starten.
+ 
    So liest man es:
-     QPushButton          -> gilt für ALLE Buttons
-     QPushButton:hover    -> wenn die Maus darüber ist
-     #btn_loeschen        -> nur für das Element mit diesem Namen
+     QPushButton          -> gilt fuer ALLE Buttons
+     QPushButton:hover    -> wenn die Maus darueber ist
+     #btn_loeschen        -> nur fuer das Element mit diesem Namen
                              (in ui.py mit setObjectName vergeben)
-
+ 
    Farben:
      #2f6fed  Blau (wichtige Buttons)     #1f2937  Schrift
-     #c93c3c  Rot (Löschen, Warnung)      #6b7280  Schrift, unwichtiger
+     #c93c3c  Rot (Loeschen, Warnung)      #6b7280  Schrift, unwichtiger
      #f3f5f9  Hintergrund                 #cfd6e2  Rahmen
    ============================================================ */
-
+ 
 /* ---------- Grundschrift und Hintergrund ---------- */
 QWidget {
     font-family: "Segoe UI", Arial, sans-serif;
@@ -27,7 +27,7 @@ QMainWindow, QDialog, QMessageBox {
 QLabel {
     background: transparent;
 }
-
+ 
 /* ---------- Eingabefelder und Dropdowns ---------- */
 QLineEdit, QComboBox {
     background-color: white;
@@ -58,7 +58,7 @@ QComboBox::down-arrow {
     width: 12px;
     height: 12px;
 }
-/* Formular "Neues Produkt" / "Bearbeiten": Felder breit genug für lange Namen */
+/* Formular "Neues Produkt" / "Bearbeiten": Felder breit genug fuer lange Namen */
 QDialog QLineEdit, QDialog QComboBox {
     min-width: 240px;
 }
@@ -75,7 +75,7 @@ QComboBox QAbstractItemView, QListView {
     selection-background-color: #dce7fd;
     selection-color: #1f2937;
 }
-
+ 
 /* ---------- Buttons ---------- */
 QPushButton {
     background-color: white;
@@ -91,9 +91,9 @@ QPushButton:hover {
 QPushButton:pressed {
     background-color: #d0ddf8;
 }
-
+ 
 /* Wichtige Buttons: blau (":default" = Hauptknopf in Dialogen,
-   ":checked" = gerade geöffnete Seite) */
+   ":checked" = gerade geoeffnete Seite) */
 #btn_neu, #btn_einlagern, #btn_auslagern,
 QPushButton:default, QPushButton:checked {
     background-color: #2f6fed;
@@ -107,8 +107,8 @@ QPushButton:default:hover, QPushButton:checked:hover {
 #btn_neu:pressed, #btn_einlagern:pressed, #btn_auslagern:pressed {
     background-color: #1b4699;
 }
-
-/* Löschen: rot */
+ 
+/* Loeschen: rot */
 #btn_loeschen {
     color: #c93c3c;
     border-color: #c93c3c;
@@ -117,7 +117,7 @@ QPushButton:default:hover, QPushButton:checked:hover {
     background-color: #c93c3c;
     color: white;
 }
-
+ 
 /* Deaktiviert: grau (muss nach den anderen Buttons stehen) */
 QPushButton:disabled, #btn_einlagern:disabled, #btn_auslagern:disabled,
 #btn_loeschen:disabled {
@@ -125,7 +125,7 @@ QPushButton:disabled, #btn_einlagern:disabled, #btn_auslagern:disabled,
     border-color: #e0e4ec;
     color: #8b93a1;
 }
-
+ 
 /* ---------- Tabelle ---------- */
 QTableView {
     background-color: white;
@@ -150,7 +150,7 @@ QHeaderView::section {
     padding: 7px 6px;
     font-weight: 600;
 }
-
+ 
 /* ---------- Besondere Texte ---------- */
 #hinweis {
     color: #6b7280;
@@ -166,7 +166,7 @@ QHeaderView::section {
     font-size: 15px;
     padding: 4px 2px;
 }
-/* Zähler oben rechts: grün = alles gut, rot = Produkte unter Mindestbestand */
+/* Zaehler oben rechts: gruen = alles gut, rot = Produkte unter Mindestbestand */
 #zaehler {
     background-color: #dcf3e3;
     color: #17693a;
@@ -178,3 +178,4 @@ QHeaderView::section {
     background-color: #c93c3c;
     color: white;
 }
+ 
