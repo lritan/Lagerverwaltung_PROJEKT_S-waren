@@ -1,0 +1,180 @@
+/* ============================================================
+   STYLE DER LAGERVERWALTUNG
+   Wird beim Start von ui.py geladen. Hier stehen Farben, Schriften
+   und Abstände. Nach einer Änderung: speichern und neu starten.
+
+   So liest man es:
+     QPushButton          -> gilt für ALLE Buttons
+     QPushButton:hover    -> wenn die Maus darüber ist
+     #btn_loeschen        -> nur für das Element mit diesem Namen
+                             (in ui.py mit setObjectName vergeben)
+
+   Farben:
+     #2f6fed  Blau (wichtige Buttons)     #1f2937  Schrift
+     #c93c3c  Rot (Löschen, Warnung)      #6b7280  Schrift, unwichtiger
+     #f3f5f9  Hintergrund                 #cfd6e2  Rahmen
+   ============================================================ */
+
+/* ---------- Grundschrift und Hintergrund ---------- */
+QWidget {
+    font-family: "Segoe UI", Arial, sans-serif;
+    font-size: 14px;
+    color: #1f2937;
+}
+QMainWindow, QDialog, QMessageBox {
+    background-color: #f3f5f9;
+}
+QLabel {
+    background: transparent;
+}
+
+/* ---------- Eingabefelder und Dropdowns ---------- */
+QLineEdit, QComboBox {
+    background-color: white;
+    border: 1px solid #cfd6e2;
+    border-radius: 6px;
+    padding: 6px 8px;
+    selection-background-color: #2f6fed;
+    selection-color: white;
+}
+QLineEdit:focus, QComboBox:focus {
+    border: 1px solid #2f6fed;
+}
+/* Falsche Eingabe: roter Rahmen */
+QLineEdit[fehler="true"], QLineEdit[fehler="true"]:focus {
+    border: 1px solid #c93c3c;
+    background-color: #fdf1f1;
+}
+QLineEdit:disabled, QComboBox:disabled {
+    background-color: #e8ebf1;
+    color: #6b7280;
+}
+QComboBox::drop-down {
+    border: none;
+    width: 26px;
+}
+QComboBox::down-arrow {
+    image: url(style:pfeil.png);   /* "style:" = Ordner von ui.py */
+    width: 12px;
+    height: 12px;
+}
+/* Formular "Neues Produkt" / "Bearbeiten": Felder breit genug für lange Namen */
+QDialog QLineEdit, QDialog QComboBox {
+    min-width: 240px;
+}
+/* Textfeld INNERHALB eines Dropdowns: kein zweiter Rahmen */
+QComboBox QLineEdit, QComboBox QLineEdit:focus {
+    border: none;
+    padding: 0;
+    background: transparent;
+}
+/* Aufgeklappte Liste */
+QComboBox QAbstractItemView, QListView {
+    background-color: white;
+    border: 1px solid #cfd6e2;
+    selection-background-color: #dce7fd;
+    selection-color: #1f2937;
+}
+
+/* ---------- Buttons ---------- */
+QPushButton {
+    background-color: white;
+    border: 1px solid #cfd6e2;
+    border-radius: 6px;
+    padding: 7px 16px;
+    font-weight: 600;
+}
+QPushButton:hover {
+    background-color: #e6edfb;
+    border-color: #2f6fed;
+}
+QPushButton:pressed {
+    background-color: #d0ddf8;
+}
+
+/* Wichtige Buttons: blau (":default" = Hauptknopf in Dialogen,
+   ":checked" = gerade geöffnete Seite) */
+#btn_neu, #btn_einlagern, #btn_auslagern,
+QPushButton:default, QPushButton:checked {
+    background-color: #2f6fed;
+    border-color: #2f6fed;
+    color: white;
+}
+#btn_neu:hover, #btn_einlagern:hover, #btn_auslagern:hover,
+QPushButton:default:hover, QPushButton:checked:hover {
+    background-color: #2459c4;
+}
+#btn_neu:pressed, #btn_einlagern:pressed, #btn_auslagern:pressed {
+    background-color: #1b4699;
+}
+
+/* Löschen: rot */
+#btn_loeschen {
+    color: #c93c3c;
+    border-color: #c93c3c;
+}
+#btn_loeschen:hover {
+    background-color: #c93c3c;
+    color: white;
+}
+
+/* Deaktiviert: grau (muss nach den anderen Buttons stehen) */
+QPushButton:disabled, #btn_einlagern:disabled, #btn_auslagern:disabled,
+#btn_loeschen:disabled {
+    background-color: #e8ebf1;
+    border-color: #e0e4ec;
+    color: #8b93a1;
+}
+
+/* ---------- Tabelle ---------- */
+QTableView {
+    background-color: white;
+    border: 1px solid #cfd6e2;
+    gridline-color: #e8ebf1;
+    selection-background-color: #2f6fed;
+    selection-color: white;
+}
+/* Angeklickte Zeile */
+QTableView::item:selected {
+    background-color: #2f6fed;
+    color: white;
+}
+QHeaderView {
+    background-color: #e8ebf1;
+}
+QHeaderView::section {
+    background-color: #e8ebf1;
+    border: none;
+    border-right: 1px solid #cfd6e2;
+    border-bottom: 1px solid #cfd6e2;
+    padding: 7px 6px;
+    font-weight: 600;
+}
+
+/* ---------- Besondere Texte ---------- */
+#hinweis {
+    color: #6b7280;
+    font-size: 16px;
+    font-style: italic;
+}
+/* Fehlermeldungen im Formular und bei der Menge */
+#fehlertext {
+    color: #c93c3c;
+    font-weight: 600;
+}
+#diagramm_info {
+    font-size: 15px;
+    padding: 4px 2px;
+}
+/* Zähler oben rechts: grün = alles gut, rot = Produkte unter Mindestbestand */
+#zaehler {
+    background-color: #dcf3e3;
+    color: #17693a;
+    border-radius: 6px;
+    padding: 5px 12px;
+    font-weight: 600;
+}
+#zaehler[warnung="true"] {
+    background-color: #c93c3c;
+    color: white;
+}
