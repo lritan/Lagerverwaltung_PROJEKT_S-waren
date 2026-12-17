@@ -1,10 +1,8 @@
 """
-VIEW OHNE MINDESTBESTAND - Variante von ui.py.
 Es gibt nur eine Warnung: wenn der Bestand 0 ist.
  
-Die View baut das Fenster und zeigt Daten an. Sie entscheidet NICHT, was
-passiert, wenn man klickt - das macht der Controller. Die View bietet dem
-Controller dafuer "Anschluesse" an (Methoden wie zeige_fehler, zeige_auswahl ...).
+Die View baut das Fenster und zeigt Daten an. Die View bietet dem
+Controller "Anschluesse" an (Methoden wie zeige_fehler, zeige_auswahl ...).
  
 In dieser Datei stehen ausserdem zwei Hilfsklassen, die Qt fuer Tabellen braucht:
   - ProduktTabellenModel: uebersetzt die Produktliste in Zeilen und Spalten
@@ -229,7 +227,7 @@ class DiagrammWidget(QWidget):
         self.produkt_auswahl.lineEdit().editingFinished.connect(self._suchtext_zuruecksetzen)
         self.zeichnen()
 
-    # ===== Daten bekommen (wird vom MainWindow aufgerufen) =====
+    # Daten bekommen (wird vom MainWindow aufgerufen)
 
     def daten_setzen(self, produkte):
         """Wird nach jeder Aenderung aufgerufen. produkte ist die Liste aus der Tabelle."""
@@ -303,7 +301,7 @@ class DiagrammWidget(QWidget):
         self.produkt = next((p for p in self.produkte if p.id == produkt_id), None)
         self.zeichnen()
 
-    # ===== Zeichnen =====
+    # Zeichnen des Diagramms
 
     def zeichnen(self):
         self.figur.clear()
@@ -329,7 +327,7 @@ class DiagrammWidget(QWidget):
         self.info.setText(f"<b>{p.name}</b> ({p.kategorie}) &nbsp;|&nbsp; Bestand: <b>{p.bestand}</b>"
                           f" &nbsp;|&nbsp; {status}")
 
-    # ---- das Diagramm fuer das gewaehlte Produkt ----
+    # Das Diagramm fuer das gewaehlte Produkt
     def _verlauf(self, ax):
         p = self.produkt
         werte, beschriftungen, zeitraum = self._bewegungsdaten(p)
@@ -497,7 +495,7 @@ class MainWindow(QMainWindow):
         self.seiten.setCurrentIndex(0)   # Start auf der Tabelle
         self.btn_tabelle.setChecked(True)
  
-# ---------- Seiten bauen ----------
+# Seiten bauen 
     def tabellen_seite_bauen(self):
         seite = QWidget()
         seiten_layout = QVBoxLayout(seite)
@@ -579,7 +577,7 @@ class MainWindow(QMainWindow):
         self.diagramme = DiagrammWidget()   # Diagramme pro Produkt
         return self.diagramme
  
-    # ===== Anschluesse fuer den Controller =====
+    # Anschluesse fuer den Controller 
  
     def set_model(self, model):
         self.tabelle.setModel(model)
