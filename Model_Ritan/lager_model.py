@@ -10,8 +10,9 @@ from tab_zugriff import ProductRepository
 class LagerModel:
     FREI = {"name", "kategorie", "preis", "bestand"} 
 
-    def __init__(self, factory: ProductFactory | None = None):
+    def __init__(self, factory: ProductFactory | None = None, repo: ProductRepository | None = None):
         self._factory = factory or ProductFactory()
+        self._repo = repo or ProductRepository()
         self._observer = []
 
     #Observer
@@ -45,7 +46,7 @@ class LagerModel:
 
     # User Story 3 
     def produkt_löschen(self, produkt_id: int) -> None:
-        self._repo.löschen(produkt_id)
+        self._repo.loeschen(produkt_id)
         self._benachrichtigen()
     
     # 4 Bestand ändern
@@ -84,3 +85,6 @@ class LagerModel:
 
     def produkt_holen(self, produkt_id: int) -> Product:
         return self._repo.holen(produkt_id)
+
+    def schliessen(self) -> None:
+        self._repo.schliessen()
