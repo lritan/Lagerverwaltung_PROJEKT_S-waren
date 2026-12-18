@@ -15,3 +15,7 @@ class DoppelterNameError(LagerError):
 
 class ProduktNichtGefundenError(LagerError):
     pass
+
+
+class ZuWenigBestandError(LagerError):
+    pass
