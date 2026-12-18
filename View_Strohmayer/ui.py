@@ -13,7 +13,7 @@ und das Formular ProduktDialog (Produkt anlegen / bearbeiten).
  
 import math
 from pathlib import Path
-
+ 
 from PySide6.QtCore import Qt, QDir, QAbstractTableModel, QSortFilterProxyModel, QModelIndex
 from PySide6.QtGui import QColor
 from PySide6.QtWidgets import (QMainWindow, QWidget, QVBoxLayout, QHBoxLayout, QGridLayout,
@@ -28,7 +28,7 @@ from matplotlib.figure import Figure
  
 # Aussehen (Farben, Schriften, Buttons ...) steht in style.qss im selben Ordner wie diese Datei
 STYLE_DATEI = Path(__file__).parent / "style.qss"
-
+ 
 # Farben fuer die Diagramme. matplotlib kann style.qss nicht lesen, deshalb stehen
 # sie hier noch einmal (passend zu den Farben in style.qss).
 BLAU = "#2f6fed"
@@ -48,7 +48,7 @@ matplotlib.rcParams.update({
     "ytick.color": SCHRIFT_GRAU,
     "legend.edgecolor": GRAU,
 })
-
+ 
 # Kategorien, die im Formular zur Auswahl stehen
 KATEGORIEN = ["Snacks", "Süßwaren"]
 ROT_MARKIERUNG = QColor("#fbd5d5")   # Hintergrund fuer Zeilen mit Bestand 0
@@ -57,38 +57,38 @@ ROT_MARKIERUNG = QColor("#fbd5d5")   # Hintergrund fuer Zeilen mit Bestand 0
 def ist_leer(produkt):
     """True = Bestand ist 0 -> Warnung zeigen und Zeile rot markieren."""
     return produkt.bestand <= 0
-
-
+ 
+ 
 # Eingaben umwandeln. None = ungueltig (so stuerzt bei Text statt Zahl nichts ab)
 def als_ganze_zahl(text):
     try:
         return int(text)
     except ValueError:
         return None
-
-
+ 
+ 
 def als_preis(text):
     try:
         preis = float(text.replace(",", "."))   # 1,99 und 1.99 sind beide erlaubt
     except ValueError:
         return None
     return preis if math.isfinite(preis) else None
-
-
+ 
+ 
 def fehler_markieren(feld, falsch):
     """Roter Rahmen um ein Eingabefeld an/aus (Farbe steht in style.qss)."""
     feld.setProperty("fehler", falsch)
     feld.style().unpolish(feld)
     feld.style().polish(feld)
-
-
+ 
+ 
 # Tabellen-Model (Bruecke zwischen Produktliste und QTableView)
 class ProduktTabellenModel(QAbstractTableModel):
     SPALTEN = ["ID", "Name", "Kategorie", "Bestand", "Preis (€)"]
  
     def __init__(self, produkte):
         super().__init__()
-        self.produkte = produkte   # dieselbe Liste wie im LagerModel (keine Kopie)
+        self.produkte = produkte   # Produktliste vom Model (model.alle_produkte())
  
     # Qt fragt: Wie viele Zeilen / Spalten?
     def rowCount(self, parent=QModelIndex()):
@@ -136,8 +136,9 @@ class ProduktTabellenModel(QAbstractTableModel):
         self.dataChanged.emit(oben_links, unten_rechts)
  
     def neu_laden(self, produkte=None):
-        """Nach Anlegen/Loeschen aufrufen: Die Anzahl der Zeilen hat sich geaendert.
-        Optional kann gleich eine neue Produktliste uebergeben werden."""
+        """Nach JEDER Aenderung aufrufen (Anlegen, Bearbeiten, Loeschen, Ein-/Auslagern):
+        tabellen_model.neu_laden(model.alle_produkte())
+        Das Model liefert jedes Mal eine neue Liste, deshalb reicht aktualisieren() nicht."""
         self.beginResetModel()
         if produkte is not None:
             self.produkte = produkte
@@ -181,17 +182,17 @@ class ProduktFilter(QSortFilterProxyModel):
 class DiagrammWidget(QWidget):
     """Zeigt den Bestandsverlauf fuer EIN Produkt. Oben waehlt man das Produkt aus
     (man kann auch tippen, um es zu suchen). Es ist immer ein Produkt ausgewaehlt.
-
+ 
     Wichtig: Dafuer braucht der Controller NICHTS Neues. Die View benutzt nur, was
     sie sowieso schon bekommt:
       - set_model(...)               -> darin steckt die Produktliste der Tabelle
       - diagramme_aktualisieren(...) -> wird nach jeder Aenderung aufgerufen
     Den Bestandsverlauf merkt sich die View selbst (siehe _verlauf_merken)."""
-
+ 
     def __init__(self):
         super().__init__()
         layout = QVBoxLayout(self)
-
+ 
         # Bedienleiste: Produkt auswaehlen
         leiste = QHBoxLayout()
         leiste.addWidget(QLabel("Produkt:"))
@@ -204,38 +205,38 @@ class DiagrammWidget(QWidget):
         self.produkt_auswahl.lineEdit().setPlaceholderText("Produkt suchen...")
         leiste.addWidget(self.produkt_auswahl, 1)   # 1 = nimmt den ganzen restlichen Platz
         layout.addLayout(leiste)
-
+ 
         # Kurze Info-Zeile ueber dem Diagramm (Bestand und Warnung bei 0)
         self.info = QLabel()
         self.info.setObjectName("diagramm_info")   # Name fuer style.qss
         self.info.setWordWrap(True)   # bei schmalem Fenster in zwei Zeilen umbrechen
         layout.addWidget(self.info)
-
+ 
         # Zeichenflaeche
         self.figur = Figure(figsize=(9, 6), dpi=100, layout="constrained")   # passt Abstaende automatisch an
         self.leinwand = FigureCanvasQTAgg(self.figur)
         layout.addWidget(self.leinwand, 1)   # 1 = nimmt den ganzen restlichen Platz
-
+ 
         self.produkte = []    # dieselben Produkt-Objekte wie in der Tabelle (keine Kopie)
         self.verlauf = {}     # Produkt-ID -> Liste der Bestaende, z. B. {10: [5, 25, 17]}
         self.produkt = None   # gerade gewaehltes Produkt
         self.db_bewegungen = None   # Lagerbewegungen aus der DB (None = noch keine bekommen)
-
+ 
         # Umschalten ist reine Darstellung -> darf die View selbst erledigen
         self.produkt_auswahl.currentIndexChanged.connect(self.produkt_gewechselt)
         # Getippter Suchtext ohne Treffer -> wieder den Namen des gewaehlten Produkts anzeigen
         self.produkt_auswahl.lineEdit().editingFinished.connect(self._suchtext_zuruecksetzen)
         self.zeichnen()
-
+ 
     # Daten bekommen (wird vom MainWindow aufgerufen)
-
+ 
     def daten_setzen(self, produkte):
         """Wird nach jeder Aenderung aufgerufen. produkte ist die Liste aus der Tabelle."""
         self.produkte = produkte
         self._verlauf_merken()
         self._produktliste_fuellen()
         self.produkt_gewechselt()   # gewaehltes Produkt mit neuen Werten zeichnen
-
+ 
     def _verlauf_merken(self):
         """Merkt sich jeden neuen Bestand, den die View angezeigt bekommt.
         So entsteht der Bestandsverlauf, ohne dass Model oder Controller etwas aendern muessen."""
@@ -243,7 +244,7 @@ class DiagrammWidget(QWidget):
             liste = self.verlauf.setdefault(p.id, [])
             if not liste or liste[-1] != p.bestand:
                 liste.append(p.bestand)
-
+ 
     def _produktliste_fuellen(self):
         """Dropdown neu fuellen. Die bisherige Auswahl bleibt, solange es das Produkt noch gibt.
         Gibt es sie nicht mehr (z. B. geloescht), wird das erste Produkt gewaehlt."""
@@ -255,7 +256,7 @@ class DiagrammWidget(QWidget):
         stelle = self.produkt_auswahl.findData(vorher)
         self.produkt_auswahl.setCurrentIndex(max(stelle, 0))   # nicht gefunden -> erstes Produkt
         self.produkt_auswahl.blockSignals(False)
-
+ 
     def bewegungen_setzen(self, bewegungen):
         """Lagerbewegungen aus der Datenbank. Jede Bewegung ist ein Tupel:
             (produkt_id, art, menge)            z. B. (14, "Einlagern", 30)
@@ -265,7 +266,7 @@ class DiagrammWidget(QWidget):
         statt der Werte, die sich die View seit dem Programmstart gemerkt hat."""
         self.db_bewegungen = list(bewegungen)
         self.zeichnen()
-
+ 
     def _bewegungsdaten(self, p):
         """Rechnet fuer Produkt p aus, was das Diagramm braucht:
         werte (Bestaende nacheinander), beschriftungen (x-Achse), zeitraum (Text)."""
@@ -286,27 +287,27 @@ class DiagrammWidget(QWidget):
                                            for i, b in enumerate(meine, start=1)]
             zeitraum = "aus der Datenbank"
         return werte, beschriftungen, zeitraum
-
+ 
     def _suchtext_zuruecksetzen(self):
         self.produkt_auswahl.setEditText(self.produkt_auswahl.currentText())
-
+ 
     def produkt_auswaehlen(self, produkt_id):
         """Waehlt ein Produkt im Dropdown aus (z. B. wenn es in der Tabelle angeklickt wurde)."""
         stelle = self.produkt_auswahl.findData(produkt_id)
         if stelle >= 0:
             self.produkt_auswahl.setCurrentIndex(stelle)
-
+ 
     def produkt_gewechselt(self, *_):
         produkt_id = self.produkt_auswahl.currentData()
         self.produkt = next((p for p in self.produkte if p.id == produkt_id), None)
         self.zeichnen()
-
+ 
     # Zeichnen des Diagramms
-
+ 
     def zeichnen(self):
         self.figur.clear()
         self._info_zeigen()
-
+ 
         ax = self.figur.add_subplot(1, 1, 1)   # ein Diagramm ueber die ganze Flaeche
         if self.produkt is None:   # noch keine Daten oder Lager leer
             ax.text(0.5, 0.5, "Keine Produkte vorhanden", ha="center", va="center", fontsize=14)
@@ -314,7 +315,7 @@ class DiagrammWidget(QWidget):
         else:
             self._verlauf(ax)
         self.leinwand.draw()
-
+ 
     def _info_zeigen(self):
         p = self.produkt
         if p is None:
@@ -326,7 +327,7 @@ class DiagrammWidget(QWidget):
             status = "OK"
         self.info.setText(f"<b>{p.name}</b> ({p.kategorie}) &nbsp;|&nbsp; Bestand: <b>{p.bestand}</b>"
                           f" &nbsp;|&nbsp; {status}")
-
+ 
     # Das Diagramm fuer das gewaehlte Produkt
     def _verlauf(self, ax):
         p = self.produkt
@@ -343,8 +344,8 @@ class DiagrammWidget(QWidget):
         ax.set_title("Bestandsverlauf", fontsize=11)
         ax.set_xlabel(f"Lagerbewegungen ({zeitraum})", fontsize=9)
         ax.set_ylabel("Stueck", fontsize=9)
-
-
+ 
+ 
 # Formular zum Anlegen und Bearbeiten eines Produkts
 class ProduktDialog(QDialog):
     """Sammelt Eingaben als Text. Beim Speichern werden sie geprueft: Ist etwas falsch,
@@ -359,6 +360,8 @@ class ProduktDialog(QDialog):
  
         self.id_eingabe = QLineEdit(str(werte.get("id", "")))
         self.id_eingabe.setEnabled(not id_gesperrt)   # ID eines Produkts bleibt immer gleich
+        if not werte.get("id"):   # neues Produkt: die Datenbank vergibt die ID selbst
+            self.id_eingabe.setPlaceholderText("wird automatisch vergeben")
         self.name_eingabe = QLineEdit(str(werte.get("name", "")))
         self.kategorie_eingabe = QComboBox()
         self.kategorie_eingabe.addItems(kategorien)
@@ -380,7 +383,7 @@ class ProduktDialog(QDialog):
         self.fehlertext.setWordWrap(True)
         self.fehlertext.hide()
         formular.addRow(self.fehlertext)
-
+ 
         knoepfe = QDialogButtonBox()
         knoepfe.addButton("Speichern", QDialogButtonBox.AcceptRole)
         knoepfe.addButton("Abbrechen", QDialogButtonBox.RejectRole)
@@ -395,7 +398,7 @@ class ProduktDialog(QDialog):
         for feld in (self.id_eingabe, self.name_eingabe, self.preis_eingabe,
                      self.bestand_eingabe):
             fehler_markieren(feld, feld in falsche_felder)
-
+ 
         if fehler:
             self.fehlertext.setText("\n".join("• " + meldung for _, meldung in fehler))
             self.fehlertext.show()
@@ -403,18 +406,18 @@ class ProduktDialog(QDialog):
             self.adjustSize()
             return
         super().accept()
-
+ 
     def _pruefen(self):
         """Regeln aus den User Stories (Produkt anlegen / bearbeiten)."""
         e = self.eingaben()
         fehler = []
-
+ 
         if e["id"] and als_ganze_zahl(e["id"]) is None:
             fehler.append((self.id_eingabe, "Die ID muss eine ganze Zahl sein."))
-
+ 
         if not e["name"]:
             fehler.append((self.name_eingabe, "Bitte einen Produktnamen eingeben."))
-
+ 
         preis = als_preis(e["preis"])
         if not e["preis"]:
             fehler.append((self.preis_eingabe, "Bitte einen Preis eingeben."))
@@ -422,7 +425,7 @@ class ProduktDialog(QDialog):
             fehler.append((self.preis_eingabe, "Der Preis muss eine Zahl sein, z. B. 1.99."))
         elif preis <= 0:
             fehler.append((self.preis_eingabe, "Der Preis muss groesser als 0 sein."))
-
+ 
         bestand = als_ganze_zahl(e["bestand"])
         if not e["bestand"]:
             fehler.append((self.bestand_eingabe, "Bitte einen Bestand eingeben."))
@@ -430,9 +433,9 @@ class ProduktDialog(QDialog):
             fehler.append((self.bestand_eingabe, "Der Bestand muss eine ganze Zahl sein."))
         elif bestand < 0:
             fehler.append((self.bestand_eingabe, "Der Bestand darf nicht negativ sein."))
-
+ 
         return fehler
-
+ 
     def eingaben(self):
         """Gibt alle Eingaben als Texte zurueck (der Controller wandelt sie um)."""
         return {"id": self.id_eingabe.text().strip(),
@@ -440,8 +443,8 @@ class ProduktDialog(QDialog):
                 "kategorie": self.kategorie_eingabe.currentText(),
                 "preis": self.preis_eingabe.text().strip().replace(",", "."),   # 1,99 -> 1.99
                 "bestand": self.bestand_eingabe.text().strip()}
-
-
+ 
+ 
 # Hauptfenster
 class MainWindow(QMainWindow):
     def __init__(self):
@@ -454,7 +457,7 @@ class MainWindow(QMainWindow):
         if STYLE_DATEI.exists():
             QDir.addSearchPath("style", str(STYLE_DATEI.parent))   # damit style.qss pfeil.png findet
             self.setStyleSheet(STYLE_DATEI.read_text(encoding="utf-8"))
-
+ 
         central = QWidget()
         self.setCentralWidget(central)
         layout = QVBoxLayout(central)
@@ -491,7 +494,7 @@ class MainWindow(QMainWindow):
         # Seite gewechselt -> passenden Knopf hervorheben
         self.seiten.currentChanged.connect(
             lambda i: (self.btn_tabelle, self.btn_diagramme)[i].setChecked(True))
-
+ 
         self.seiten.setCurrentIndex(0)   # Start auf der Tabelle
         self.btn_tabelle.setChecked(True)
  
@@ -556,7 +559,7 @@ class MainWindow(QMainWindow):
         unten.addWidget(self.btn_einlagern)
         unten.addWidget(self.btn_auslagern)
         seiten_layout.addLayout(unten)
-
+ 
         # Warnung zur Menge (zuerst versteckt)
         self.menge_fehler = QLabel()
         self.menge_fehler.setObjectName("fehlertext")
@@ -569,7 +572,7 @@ class MainWindow(QMainWindow):
         self.btn_loeschen.setObjectName("btn_loeschen")
         self.btn_einlagern.setObjectName("btn_einlagern")
         self.btn_auslagern.setObjectName("btn_auslagern")
-
+ 
         self.zeige_auswahl(None)   # am Anfang ist nichts ausgewaehlt -> Buttons aus
         return seite
  
@@ -604,7 +607,7 @@ class MainWindow(QMainWindow):
         """Darf der Controller weiter aufrufen. Die View erkennt aber selbst,
         ob die Tabelle leer ist - deshalb wird "an" nicht mehr gebraucht."""
         self._hinweis_aktualisieren()
-
+ 
     def _hinweis_aktualisieren(self, *_):
         """Meldung unter der Tabelle: leeres Lager oder Suche ohne Treffer."""
         model = self.tabelle.model()
@@ -649,7 +652,7 @@ class MainWindow(QMainWindow):
         else:
             self.auswahl_anzeige.setText("Bitte ein Produkt in der Tabelle auswaehlen")
         self._menge_pruefen()   # schaltet auch Einlagern / Auslagern an oder aus
-
+ 
     def _menge_pruefen(self, *_):
         """Warnt bei ungueltiger Menge und sperrt dann die Buttons.
         Wichtigste Regel: Der Bestand darf nie unter 0 fallen."""
@@ -658,7 +661,7 @@ class MainWindow(QMainWindow):
         menge = als_ganze_zahl(text)
         meldung = ""
         einlagern = auslagern = produkt is not None
-
+ 
         if produkt is not None and text:
             if menge is None:
                 meldung = "Die Menge muss eine ganze Zahl sein."
@@ -670,7 +673,7 @@ class MainWindow(QMainWindow):
                 meldung = (f"Auslagern nicht moeglich: Es sind nur {produkt.bestand} Stueck da, "
                            "der Bestand darf nicht unter 0 fallen.")
                 auslagern = False   # Einlagern geht trotzdem
-
+ 
         self.btn_einlagern.setEnabled(einlagern)
         self.btn_auslagern.setEnabled(auslagern)
         self.menge_fehler.setText(meldung)
@@ -701,7 +704,7 @@ class MainWindow(QMainWindow):
         """Die Uebersicht-Seite gibt es nicht mehr. Der Controller ruft diese Methode
         aber evtl. noch auf - deshalb bleibt sie stehen und macht einfach nichts."""
         pass
-
+ 
     def diagramme_aktualisieren(self, *_):
         # *_ heisst: Der Controller darf hier Werte mitgeben, sie werden aber nicht gebraucht
         # (das Diagramm zeigt immer nur ein einzelnes Produkt).
@@ -712,7 +715,7 @@ class MainWindow(QMainWindow):
         Liste von Tupeln (produkt_id, art, menge) oder (produkt_id, art, menge, datum),
         art = "Einlagern" oder "Auslagern". Am besten nach jeder Aenderung neu aufrufen."""
         self.diagramme.bewegungen_setzen(bewegungen)
-
+ 
     def _produkte_aus_tabelle(self):
         """Holt die Produktliste aus dem Tabellen-Model, das der Controller bei set_model uebergibt.
         (Liegt ein Filter dazwischen, steckt das echte Model in sourceModel().)"""
@@ -723,11 +726,11 @@ class MainWindow(QMainWindow):
  
     def zeige_fehler(self, text):
         QMessageBox.warning(self, "Fehler", text)
-
+ 
     def zeige_produkt_nicht_vorhanden(self):
         """Auch fuer den Controller: aufrufen, wenn das Produkt in der DB nicht (mehr) existiert."""
         self.zeige_fehler("Dieses Produkt ist nicht vorhanden. Vielleicht wurde es schon geloescht.")
-
+ 
     def _ist_vorhanden(self, produkt):
         if produkt is None:
             return False
@@ -736,7 +739,7 @@ class MainWindow(QMainWindow):
     def frage_neues_produkt(self, werte=None):
         """Oeffnet das leere Formular. Gibt die Texte als dict zurueck, None = abgebrochen.
         Nach einem Fehler die alten Eingaben als werte uebergeben, dann sind sie nicht weg."""
-        return self._dialog_oeffnen("Neues Produkt", werte, id_gesperrt=False)
+        return self._dialog_oeffnen("Neues Produkt", werte, id_gesperrt=True)   # ID vergibt die DB
  
     def frage_produkt_bearbeiten(self, produkt, werte=None):
         """Oeffnet das Formular mit den Daten des Produkts. None = abgebrochen.
