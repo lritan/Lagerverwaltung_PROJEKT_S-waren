@@ -1,2 +1,45 @@
+Soll-Ist-Vergleich
 
+Ivana Ritan:
+
+Timon Novak:
+
+Michael Strohmayer
+Geplant war eine Oberfläche für alle sechs User Stories: Suche, Tabelle mit Sortierung, Kategorie-Filter, Diagramme nach Kategorien, Ein- und Auslagern und eine Warnung bei niedrigem Bestand. Umgesetzt sind Suche, Tabelle, Filter, Ein- und Auslagern sowie Anlegen, Bearbeiten und Löschen über ein Formular. Dazu kommt eine eigene Datei style.qss für das Aussehen.
+
+Wesentliche Abweichungen
+
+Ivana Ritan:
+
+Timon Novak:
+
+Michael Strohmayer
+Die Diagramme nach Kategorien wurden durch einen Bestandsverlauf für ein einzelnes Produkt ersetzt. Der Mindestbestand wurde entfernt, gewarnt wird nur noch bei Bestand 0. Die Übersicht-Seite gibt es nicht mehr. Das ID-Feld im Formular ist gesperrt, weil die Datenbank die ID selbst vergibt. Ein Teil der Arbeit an der View ist erst kurz vor der Abgabe ins Repository gekommen.
+
+Zusammenarbeit
+
+Ivana Ritan:
+
+Timon Novak:
+
+Michael Strohmayer:
+Ich würde beim nächsten Projekt auf bessere Teamkommunkation schauen und bessere Absprache bei Aufgaben. 
+
+Verbesserungen für das nächste Projekt
+
+Ivana Ritan:
+
+Timon Novak:
+
+Michael Strohmayer:
+Ich würde beim nächsten Projekt gerne verbessern das ich meine Commits früher mache und nicht alles auf einmal. Außerdem möchte ich auch nächstes Mal besser dokumentieren wann ich etwas gemacht habe und was genau.
+
+Mein Lernen
+
+Ivana Ritan:
+
+Timon Novak:
+
+Michael Strohmayer: 
+Ich war für die Oberfläche zuständig. Am meisten gelernt habe ich, wie man in PySide6 eine Tabelle an Daten anbindet, nämlich mit einem eigenen Tabellen-Model und einem Filter für Suche, Kategorie und Sortierung, statt die Tabelle Zeile für Zeile selbst zu füllen. Gelernt habe ich auch ein matplotlib-Diagramm in ein Qt-Fenster einzubauen.
 
