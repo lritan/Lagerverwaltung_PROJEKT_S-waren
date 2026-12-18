@@ -47,7 +47,7 @@ Auf der Seite **Diagramme** wird der **Bestandsverlauf** eines Produkts angezeig
 
 Das Projekt kann direkt in einer Entwicklungsumgebung wie **PyCharm** oder **Visual Studio Code** geöffnet werden. Dafür wird die Datei **[main.py]** ausgeführt.
 
-Benötigt wird Python **[3.11]** oder neuer. Zuerst werden die Pakete aus der requirements.txt installiert:
+Benötigt wird Python **[3.11]** . Zuerst werden die Pakete aus der requirements.txt installiert:
 
 **Windows:**
 
