@@ -34,7 +34,7 @@ class LagerModel:
     #User Story 2
     def produkt_bearbeiten(self, produkt_id: int, **aenderungen) -> Product:
         #nur angegebene Felder werden bearbeitet
-        unbekannt = set(aenderungen) - self.AENDERBAR
+        unbekannt = set(aenderungen) - self.FREI
         if unbekannt:
             raise TypeError(f"Nicht änderbare Felder: {', '.join(sorted(unbekannt))}")
         daten = asdict(self._repo.holen(produkt_id)) | aenderungen
@@ -47,16 +47,24 @@ class LagerModel:
     def produkt_löschen(self, produkt_id: int) -> None:
         self._repo.löschen(produkt_id)
         self._benachrichtigen()
-    
-<<<<<<< HEAD
-=======
-    
-    
+
+    #User Story 5
+    def produkte_suchen(self, begriff) -> list[Product]:
+        """Teilbegriff im Namen (Gross-/Kleinschreibung egal); eine Zahl findet auch die ID.
+        Leerer Begriff liefert alle Produkte, keine Treffer eine leere Liste."""
+        if begriff is None:
+            begriff = ""
+        if not isinstance(begriff, str):
+            raise UngueltigeEingabeError("Suchbegriff muss ein Text sein.")
+        begriff = begriff.strip().casefold()
+        if not begriff:
+            return self.alle_produkte()
+        return [p for p in self._repo.alle()
+                if begriff in p.name.casefold()
+                or (begriff.isdigit() and int(begriff) == p.id)]
     # User Story 6
     def alle_produkte(self) -> list[Product]:
-        #alle Produkte
         return self._repo.alle()
->>>>>>> af42c48 (User Story6 vervollständigt + story 5)
 
     def produkt_holen(self, produkt_id: int) -> Product:
         return self._repo.holen(produkt_id)
