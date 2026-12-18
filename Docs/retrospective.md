@@ -1,45 +1,71 @@
-Soll-Ist-Vergleich
+# Retrospective
 
-Ivana Ritan:
+## Soll-Ist-Vergleich
 
-Timon Novak:
+### Ivana Ritan
 
-Michael Strohmayer
-Geplant war eine Oberfläche für alle sechs User Stories: Suche, Tabelle mit Sortierung, Kategorie-Filter, Diagramme nach Kategorien, Ein- und Auslagern und eine Warnung bei niedrigem Bestand. Umgesetzt sind Suche, Tabelle, Filter, Ein- und Auslagern sowie Anlegen, Bearbeiten und Löschen über ein Formular. Dazu kommt eine eigene Datei style.qss für das Aussehen.
+[Text]
 
-Wesentliche Abweichungen
+### Timon Novak
 
-Ivana Ritan:
+[Text]
 
-Timon Novak:
+### Michael Strohmayer
 
-Michael Strohmayer
+Geplant war eine Oberfläche für alle sechs User Stories: Suche, Tabelle mit Sortierung, Kategorie-Filter, Diagramme nach Kategorien, Ein- und Auslagern und eine Warnung bei niedrigem Bestand. Umgesetzt sind Suche, Tabelle, Filter, Ein- und Auslagern sowie Anlegen, Bearbeiten und Löschen über ein Formular. Dazu kommt eine eigene Datei `style.qss` für das Aussehen.
+
+## Wesentliche Abweichungen
+
+### Ivana Ritan
+
+[Text]
+
+### Timon Novak
+
+[Text]
+
+### Michael Strohmayer
+
 Die Diagramme nach Kategorien wurden durch einen Bestandsverlauf für ein einzelnes Produkt ersetzt. Der Mindestbestand wurde entfernt, gewarnt wird nur noch bei Bestand 0. Die Übersicht-Seite gibt es nicht mehr. Das ID-Feld im Formular ist gesperrt, weil die Datenbank die ID selbst vergibt. Ein Teil der Arbeit an der View ist erst kurz vor der Abgabe ins Repository gekommen.
 
-Zusammenarbeit
+## Zusammenarbeit
 
-Ivana Ritan:
+### Ivana Ritan
 
-Timon Novak:
+[Text]
 
-Michael Strohmayer:
-Ich würde beim nächsten Projekt auf bessere Teamkommunkation schauen und bessere Absprache bei Aufgaben. 
+### Timon Novak
 
-Verbesserungen für das nächste Projekt
+[Text]
 
-Ivana Ritan:
+### Michael Strohmayer
 
-Timon Novak:
+Beim nächsten Projekt würde ich mehr auf die Kommunikation im Team achten und Aufgaben besser absprechen.
 
-Michael Strohmayer:
-Ich würde beim nächsten Projekt gerne verbessern das ich meine Commits früher mache und nicht alles auf einmal. Außerdem möchte ich auch nächstes Mal besser dokumentieren wann ich etwas gemacht habe und was genau.
+## Verbesserungen für das nächste Projekt
 
-Mein Lernen
+### Ivana Ritan
 
-Ivana Ritan:
+[Text]
 
-Timon Novak:
+### Timon Novak
 
-Michael Strohmayer: 
-Ich war für die Oberfläche zuständig. Am meisten gelernt habe ich, wie man in PySide6 eine Tabelle an Daten anbindet, nämlich mit einem eigenen Tabellen-Model und einem Filter für Suche, Kategorie und Sortierung, statt die Tabelle Zeile für Zeile selbst zu füllen. Gelernt habe ich auch ein matplotlib-Diagramm in ein Qt-Fenster einzubauen.
+[Text]
 
+### Michael Strohmayer
+
+Beim nächsten Projekt möchte ich meine Commits früher und in kleineren Schritten machen, statt alles auf einmal hochzuladen. Außerdem möchte ich besser dokumentieren, wann ich was genau gemacht habe.
+
+## Mein Lernen
+
+### Ivana Ritan
+
+[Text]
+
+### Timon Novak
+
+[Text]
+
+### Michael Strohmayer
+
+Ich war für die Oberfläche zuständig. Am meisten gelernt habe ich, wie man in PySide6 eine Tabelle an Daten anbindet, nämlich mit einem eigenen Tabellen-Model und einem Filter für Suche, Kategorie und Sortierung, statt die Tabelle Zeile für Zeile selbst zu füllen. Außerdem habe ich gelernt, ein matplotlib-Diagramm in ein Qt-Fenster einzubauen.
