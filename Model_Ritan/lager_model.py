@@ -47,7 +47,27 @@ class LagerModel:
     def produkt_löschen(self, produkt_id: int) -> None:
         self._repo.löschen(produkt_id)
         self._benachrichtigen()
+
+    #User Story 5
+    def produkte_suchen(self, begriff) -> list[Product]:
+        """Teilbegriff im Namen (Gross-/Kleinschreibung egal); eine Zahl findet auch die ID.
+        Leerer Begriff liefert alle Produkte, keine Treffer eine leere Liste."""
+        if begriff is None:
+            begriff = ""
+        if not isinstance(begriff, str):
+            raise UngueltigeEingabeError("Suchbegriff muss ein Text sein.")
+        begriff = begriff.strip().casefold()
+        if not begriff:
+            return self.alle_produkte()
+        return [p for p in self._repo.alle()
+                if begriff in p.name.casefold()
+                or (begriff.isdigit() and int(begriff) == p.id)]    
     
+    
+    # User Story 6
+    def alle_produkte(self) -> list[Product]:
+        #alle Produkte
+        return self._repo.alle()
 
     def produkt_holen(self, produkt_id: int) -> Product:
         return self._repo.holen(produkt_id)
