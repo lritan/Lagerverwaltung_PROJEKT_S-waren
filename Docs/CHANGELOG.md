@@ -12,6 +12,8 @@ Lena Ritan, 4BHWII
 
 
 Michael Strohmayer, 4BHWII
+| Datum | Notiz | Referenz |
+|---|---|---|
 | 17.12.2026 | View v1 mit erfüllten User Stories ins Repo hochgeladen | ui.py / Commit 77ce957 |
 | 17.12.2026 | Style in eigene Datei ausgelagert, Fenster passt sich an, "Tabelle" heißt jetzt "Produkte", Fehlermeldungen im Formular (leerer Name, Preis <= 0, negativer Bestand), Mindestbestand raus und Warnung bei Bestand 0, nur noch Verlaufsdiagramm, Kategorien auf Snacks + Süßwaren | ui.py / style.qss / Commit a22ed3f |
 | 17.12.2026 | Code kommentiert damit Model und Controller die Schnittstellen der View verstehen | ui.py / Commit 9e37dab |

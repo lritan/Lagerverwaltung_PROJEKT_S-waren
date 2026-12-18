@@ -1,6 +1,6 @@
 # Dokumentation
 
-Dieser Ordner enthält die Dokumentation zu unserem Lagerverwaltungstool, das wir im Fach SWP nach dem MVC-Prinzip mit PySide6 gebaut haben.
+Dieser Ordner enthält die Dokumentation zu unserem Lagerverwaltungstool, das wir im Fach SWP nach dem MVC-Prinzip mit PySide6,matplotlib und sqlite3 gebaut haben.
 
 design.md beschreibt den Aufbau des Programms: wie Model, View und Controller zusammenarbeiten, wie die Datenbank aufgebaut ist, welche Schnittstellen es gibt und welche Entwurfsmuster wir verwendet haben.
 
