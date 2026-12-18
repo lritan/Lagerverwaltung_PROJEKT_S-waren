@@ -47,6 +47,22 @@ class LagerModel:
     def produkt_löschen(self, produkt_id: int) -> None:
         self._repo.löschen(produkt_id)
         self._benachrichtigen()
+    
+    # 4 Bestand ändern
+    def bestand_aendern(self, produkt_id: int, menge: int) -> Product:
+        # <0 ist ein abzug, >0 eine Erhöhung
+        if isinstance(menge, bool) or not isinstance(menge, int) or menge == 0:
+            raise UngueltigeEingabeError("Menge muss eine ganze Zahl ungleich 0 sein.")
+        produkt = self._repo.holen(produkt_id)
+        neuer_bestand = produkt.bestand + menge
+        if neuer_bestand < 0: # negativer bestand geht nicht
+            raise ZuWenigBestandError(
+                f"Zu wenig Lagerbestand: {produkt.bestand} vorhanden, {-menge} gewünscht.")
+        geaendert = replace(produkt, bestand=neuer_bestand)
+        self._repo.aktualisieren(geaendert)
+        self._benachrichtigen()
+        return geaendert
+
 
     #User Story 5
     def produkte_suchen(self, begriff) -> list[Product]:
