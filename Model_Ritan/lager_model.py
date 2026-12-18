@@ -48,6 +48,15 @@ class LagerModel:
         self._repo.löschen(produkt_id)
         self._benachrichtigen()
     
+<<<<<<< HEAD
+=======
+    
+    
+    # User Story 6
+    def alle_produkte(self) -> list[Product]:
+        #alle Produkte
+        return self._repo.alle()
+>>>>>>> af42c48 (User Story6 vervollständigt + story 5)
 
     def produkt_holen(self, produkt_id: int) -> Product:
         return self._repo.holen(produkt_id)
