@@ -1,6 +1,11 @@
-"""Schnittstelle des Models für den Controller."""
+# Schnittstelle für den Controller (Model)
+
+from dataclasses import asdict, replace
 
 from produkt import Product, ProductFactory
+from fehler import UngueltigeEingabeError, ZuWenigBestandError
+from tab_zugriff import ProductRepository
+
 
 class LagerModel:
     FREI = {"name", "kategorie", "preis", "bestand"} 
@@ -25,6 +30,24 @@ class LagerModel:
         self._benachrichtigen()
         return gespeichert
 
+    
+    #User Story 2
+    def produkt_bearbeiten(self, produkt_id: int, **aenderungen) -> Product:
+        #nur angegebene Felder werden bearbeitet
+        unbekannt = set(aenderungen) - self.AENDERBAR
+        if unbekannt:
+            raise TypeError(f"Nicht änderbare Felder: {', '.join(sorted(unbekannt))}")
+        daten = asdict(self._repo.holen(produkt_id)) | aenderungen
+        geaendert = self._factory.create(**daten)  #so wie beim anlegen
+        self._repo.aktualisieren(geaendert)
+        self._benachrichtigen()
+        return geaendert
+
+    # User Story 3 
+    def produkt_löschen(self, produkt_id: int) -> None:
+        self._repo.löschen(produkt_id)
+        self._benachrichtigen()
+    
 
     def produkt_holen(self, produkt_id: int) -> Product:
         return self._repo.holen(produkt_id)
